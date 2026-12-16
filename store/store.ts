@@ -38,6 +38,7 @@ export interface AppState {
   markShortWatched: (id: TitleId) => void;
   toggleReminder: (id: TitleId) => void;
   toggleWatching: (id: TitleId) => void;
+  removeWatching: (id: TitleId) => void;
   markWatched: (id: TitleId) => void;
   unmarkWatched: (id: TitleId) => void;
   clearHistory: () => void;
@@ -87,6 +88,7 @@ export const useApp = create<AppState>()(
           watching: toggle(s.watching, id),
           watched: s.watched.filter((x) => x !== id),
         })),
+      removeWatching: (id) => set((s) => ({ watching: s.watching.filter((x) => x !== id) })),
       markWatched: (id) =>
         set((s) => ({
           watching: s.watching.filter((x) => x !== id),

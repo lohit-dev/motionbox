@@ -52,7 +52,7 @@ const GAP = 12;
 
 const REMOVE = {
   saved: (s: ReturnType<typeof useApp.getState>) => s.toggleSave,
-  watching: (s: ReturnType<typeof useApp.getState>) => s.toggleWatching,
+  watching: (s: ReturnType<typeof useApp.getState>) => s.removeWatching,
   watched: (s: ReturnType<typeof useApp.getState>) => s.unmarkWatched,
 };
 

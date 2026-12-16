@@ -138,6 +138,9 @@ export function HeroCarousel({
           onScrollBeginDrag={() => {
             touching.current = true;
           }}
+          onScrollEndDrag={(e) => {
+            if (!e.nativeEvent.velocity?.x) onEnd(e.nativeEvent.contentOffset.x);
+          }}
           onMomentumScrollEnd={(e) => onEnd(e.nativeEvent.contentOffset.x)}
           renderItem={renderItem}
         />
